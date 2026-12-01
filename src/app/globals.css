@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+.dark {
+  --color-bg: #0E0B10;
+  --color-surface: #18131C;
+  --color-surface-elevated: #211A27;
+  --color-border: #342A38;
+  --color-border-strong: #4A3B50;
+  --color-text: #F4EFE6;
+  --color-muted: #B4A9B3;
+  --color-accent: #D4B57A;
+  --color-accent-2: #7A2E4D;
+  --color-on-accent: #0E0B10;
+
+  /* Compatibility aliases */
+  --color-base: var(--color-bg);
+  --color-text-primary: var(--color-text);
+  --color-text-muted: var(--color-muted);
+  --color-hairline: var(--color-border);
+}
+
+.light {
+  --color-bg: #F7F2EA;
+  --color-surface: #FFFCF7;
+  --color-surface-elevated: #F2EAE0;
+  --color-border: #E2D8C8;
+  --color-border-strong: #CBBFA9;
+  --color-text: #1C161E;
+  --color-muted: #655A66;
+  --color-accent: #80602A;
+  --color-accent-2: #7A2E4D;
+  --color-on-accent: #FFFCF7;
+}
+
+* {
+  box-sizing: border-box;
+  border-color: var(--color-border);
+}
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  color: inherit;
+}
+
+html {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle obsidian dot grid */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(212, 181, 122, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Subtle champagne & deep wine ambient radial glow */
+.bg-warm-radial {
+  background: radial-gradient(
+    circle at 50% 25%,
+    rgba(122, 46, 77, 0.16) 0%,
+    rgba(212, 181, 122, 0.06) 35%,
+    rgba(14, 11, 16, 0) 70%
+  );
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
