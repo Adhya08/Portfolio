@@ -25,8 +25,15 @@ export interface ProfileData {
   };
 }
 
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://adhya-portfolio.example.com";
+const resolvedSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "https://adhya-portfolio.example.com");
+
+export const SITE_URL = resolvedSiteUrl.replace(/\/$/, "");
 
 export const PROFILE: ProfileData = {
   name: "Adhya Kulshreshtha",
